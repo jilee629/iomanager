@@ -3,6 +3,8 @@ from django.db import models
 
 class Customer(models.Model):
     phone_number = models.CharField(max_length=11, unique=True, db_index=True)
+    note = models.TextField("기록", blank=True, default="")
+    note_updated_at = models.DateTimeField(null=True, blank=True)
     last_visit_at = models.DateTimeField(null=True, blank=True)
     visit_count = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)

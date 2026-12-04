@@ -270,12 +270,18 @@ def _build_admin_status_version_token(start_of_day, end_of_day):
         if visit_stats["latest_updated_at"]
         else ""
     )
+    note_updated_at = Customer.objects.filter(
+        visits__requested_at__gte=start_of_day,
+        visits__requested_at__lt=end_of_day,
+    ).aggregate(latest=Max("note_updated_at"))["latest"]
+    note_updated = timezone.localtime(note_updated_at).isoformat() if note_updated_at else ""
     return "|".join(
         [
             visit_updated,
             str(visit_stats["total_count"] or 0),
             str(order_stats["latest_id"] or 0),
             str(order_stats["total_count"] or 0),
+            note_updated,
         ]
     )
 
@@ -482,6 +488,13 @@ def customer_profile_view(request, customer_id):
                 request,
                 f"{customer_pass.template.name} 정기권 만료일이 {expires_on.isoformat()}로 변경되었습니다.",
             )
+            return redirect("iomanager_app:customer_profile", customer_id=customer.id)
+
+        if action == "update_note":
+            customer.note = request.POST.get("note", "").strip()
+            customer.note_updated_at = timezone.now()
+            customer.save(update_fields=["note", "note_updated_at"])
+            messages.success(request, "기록이 저장되었습니다.")
             return redirect("iomanager_app:customer_profile", customer_id=customer.id)
 
         if action == "delete_customer":

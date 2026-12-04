@@ -5,6 +5,16 @@
 
 {% block content %}
 <h1 class="h5 mb-3">고객상세 - {{ visit.customer.phone_number|phone_hyphen }}</h1>
+<div class="card mb-3">
+    <div class="card-header">기록</div>
+    <div class="card-body">
+        {% if visit.customer.note %}
+        <p class="mb-0" style="white-space: pre-wrap;">{{ visit.customer.note }}</p>
+        {% else %}
+        <p class="text-secondary mb-0">기록이 없습니다.</p>
+        {% endif %}
+    </div>
+</div>
 <form method="post">
     {% csrf_token %}
     <div class="card mb-3">

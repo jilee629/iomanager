@@ -10,6 +10,18 @@
 </div>
 
 <div class="card mb-3">
+    <div class="card-header">기록</div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="update_note">
+            <textarea name="note" class="form-control mb-2" rows="4" placeholder="이 전화번호에 대한 기록을 입력하세요.">{{ customer.note }}</textarea>
+            <button class="btn btn-primary btn-sm">저장</button>
+        </form>
+    </div>
+</div>
+
+<div class="card mb-3">
     <div class="card-header">정기권 보유현황</div>
     <div class="card-body">
         <table class="table table-sm mb-0">

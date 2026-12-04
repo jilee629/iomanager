@@ -32,7 +32,7 @@ with open(secret_file) as f:
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['40.233.21.11', 'localhost', '127.0.0.1', '134.185.125.219']
+ALLOWED_HOSTS = ['40.233.21.11', 'localhost', '127.0.0.1', '168.110.125.25']
 
 LOGIN_URL = '/login/'
 

@@ -45,7 +45,7 @@
         <div class="card-body">
             <table class="table table-sm align-middle">
                 <thead>
-                <tr><th>전화번호</th><th>상태</th><th>주문내역</th><th>입장시간</th><th>퇴장시간</th><th>경과</th><th>정기권</th></tr>
+                <tr><th>전화번호</th><th>상태</th><th>주문내역</th><th>입장시간</th><th>퇴장시간</th><th>경과</th><th>정기권</th><th>기록</th></tr>
                 </thead>
                 <tbody>
                 {% for visit in active_visits %}
@@ -69,9 +69,10 @@
                         {% else %}-{% endif %}
                     </td>
                     <td>{% if visit.has_active_pass %}보유{% else %}-{% endif %}</td>
+                    <td>{% if visit.customer.note %}기록{% else %}-{% endif %}</td>
                 </tr>
                 {% empty %}
-                <tr><td colspan="7" class="text-secondary">입장/퇴장 데이터가 없습니다.</td></tr>
+                <tr><td colspan="8" class="text-secondary">입장/퇴장 데이터가 없습니다.</td></tr>
                 {% endfor %}
                 </tbody>
             </table>
