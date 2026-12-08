@@ -436,6 +436,7 @@ def customer_info_view(request):
         "last_visit_at": "last_visit_at",
         "visit_count": "visit_count",
         "has_active_pass": "has_active_pass",
+        "note": "note",
     }
     if sort_by not in allowed_sort_fields:
         sort_by = "last_visit_at"

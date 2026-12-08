@@ -37,7 +37,12 @@
                         정기권 {% if sort_by == "has_active_pass" %}{% if sort_dir == "asc" %}↑{% else %}↓{% endif %}{% endif %}
                     </a>
                 </th>
-                <th>기록</th>
+                <th>
+                    <a class="text-decoration-none" href="?q={{ q }}&page_size={{ page_size }}&sort_by=note&sort_dir={% if sort_by == 'note' and sort_dir == 'asc' %}desc{% else %}asc{% endif %}">
+                        기록 {% if sort_by == "note" %}{% if sort_dir == "asc" %}↑{% else %}↓{% endif %}{% endif %}
+                    </a>
+                </th>
+                <!-- <th>기록</th> -->
             </tr>
         </thead>
         <tbody>
